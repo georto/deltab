@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deltab</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 350px;
+      padding: 20px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .textarea-container {
+      position: relative;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      font-size: 14px;
+      resize: vertical;
+      transition: all 0.3s ease;
+    }
+
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .hint {
+      font-size: 11px;
+      opacity: 0.7;
+      line-height: 1.4;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .main-buttons {
+      display: flex;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .main-buttons button {
+      flex: 1;
+      padding: 12px 8px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .clear-btn {
+      width: 100px; 
+      padding: 12px 4px;
+      border: none;
+      border-radius: 10px;
+      background: #ffa726;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .clear-btn:hover:not(:disabled) {
+      background: #ff9800;
+      transform: translateY(-1px);
+    }
+
+    .save-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .save-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .close-btn {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .close-btn:hover:not(:disabled) {
+      background: #ff5252;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .status {
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .status.success {
+      background: rgba(76, 175, 80, 0.3);
+      opacity: 1;
+    }
+
+    .status.error {
+      background: rgba(244, 67, 54, 0.3);
+      opacity: 1;
+    }
+
+    .examples {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .examples h3 {
+      margin-bottom: 6px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .example-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .example-tag {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+    }
+
+    .saved-info {
+      font-size: 11px;
+      text-align: center;
+      opacity: 0.8;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 style="font-size: 40px;">Deltab</h1>
+      <p><i>Закрывайте вкладки по доменам (адреса сайтов) или ключевым словам</i></p>
+    </div>
+
+    <div class="form-group">
+      <label for="keywords">Домены/ключевые слова для закрытия:</label>
+      <div class="textarea-container">
+        <textarea 
+          id="keywords" 
+          placeholder="google.com&#10;youtube&#10;vk&#10;fanfics"
+        ></textarea>
+      </div>
+      <div class="hint">
+       Введите домены (например, google.com) и/или ключевые слова (vk). 
+       <br>Каждый в отдельной строке.
+       <br>Вкладки, содержащие их в своем адресе, будут закрыты.
+      </div>
+    </div>
+
+    <div id="savedInfo" class="saved-info"></div>
+
+    <div class="button-group">
+      <div class="main-buttons">
+        <button id="saveBtn" class="save-btn">Сохранить настройки</button>
+        <button id="closeBtn" class="close-btn">Закрыть вкладки</button>
+      </div>
+      <button id="clearSavedBtn" class="clear-btn">Сбросить настройки</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
